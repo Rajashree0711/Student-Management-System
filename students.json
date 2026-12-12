@@ -1,32 +1,62 @@
 [
-  {
-    "name": "Arun",
-    "roll_no": "STU001",
-    "cgpa": 8.5,
-    "subjects": ["Python", "DBMS", "Computer Networks"]
-  },
-  {
-    "name": "Priya",
-    "roll_no": "STU002",
-    "cgpa": 9.1,
-    "subjects": ["Java", "Operating Systems", "DBMS"]
-  },
-  {
-    "name": "Kavin",
-    "roll_no": "STU003",
-    "cgpa": 7.8,
-    "subjects": ["Python", "Mathematics", "Computer Networks"]
-  },
-  {
-    "name": "Divya",
-    "roll_no": "STU004",
-    "cgpa": 8.9,
-    "subjects": ["Java", "Python", "Database Systems"]
-  },
-  {
-    "name": "Rahul",
-    "roll_no": "STU005",
-    "cgpa": 8.2,
-    "subjects": ["Operating Systems", "DBMS", "Mathematics"]
-  }
+    {
+        "name": "Arun",
+        "roll_no": "STU001",
+        "cgpa": 8.5,
+        "subjects": [
+            "Python",
+            "DBMS",
+            "Computer Networks"
+        ]
+    },
+    {
+        "name": "Priya",
+        "roll_no": "STU002",
+        "cgpa": 9.1,
+        "subjects": [
+            "Java",
+            "Operating Systems",
+            "DBMS"
+        ]
+    },
+    {
+        "name": "Kavin",
+        "roll_no": "STU003",
+        "cgpa": 7.8,
+        "subjects": [
+            "Python",
+            "Mathematics",
+            "Computer Networks"
+        ]
+    },
+    {
+        "name": "Divya",
+        "roll_no": "STU004",
+        "cgpa": 8.9,
+        "subjects": [
+            "Java",
+            "Python",
+            "Database Systems"
+        ]
+    },
+    {
+        "name": "Rahul",
+        "roll_no": "STU005",
+        "cgpa": 8.2,
+        "subjects": [
+            "Operating Systems",
+            "DBMS",
+            "Mathematics"
+        ]
+    },
+    {
+        "name": "Anu",
+        "roll_no": "STU006",
+        "cgpa": 8.7,
+        "subjects": [
+            "Python",
+            "Java",
+            "DBMS"
+        ]
+    }
 ]
