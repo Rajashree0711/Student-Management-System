@@ -1,30 +1,30 @@
 # Student Management System
 
-A menu-driven Student Management System built using Python. It allows users to manage student records and store them persistently using JSON.
+A menu-driven Student Management System developed using Python. This project allows users to manage student records through a simple command-line interface and store data persistently using JSON.
 
 ## Features
 
-- **Add Student** – Add a new student with name, roll number, CGPA, and subjects.
+- **Add Student** – Add student details, including name, roll number, CGPA, and subjects.
 - **Search Student** – Find a student using their roll number.
-- **Remove Student** – Remove an existing student record.
-- **View All Students** – Display all stored student records.
+- **Remove Student** – Delete an existing student record.
+- **View All Students** – Display all available student records.
 - **Save Students** – Save student records to a JSON file.
-- **Load Students** – Load previously saved records when the program starts.
+- **Load Students** – Automatically load previously saved records when the program starts.
 - **Duplicate Prevention** – Prevent adding students with an existing roll number.
-- **Input Validation** – Validate names, roll numbers, CGPA values, subjects, and menu choices.
+- **Input Validation** – Validate student names, roll numbers, CGPA, subjects, and menu choices.
 
 ## Student Data Model
 
-Each student record is stored as a Python dictionary containing:
+Each student record is represented as a Python dictionary with the following fields:
 
-| Field    | Description                |
-| -------- | -------------------------- |
-| name     | Student's name             |
-| roll_no  | Unique student roll number |
-| cgpa     | CGPA between 0 and 10      |
-| subjects | List of enrolled subjects  |
+| Field      | Description                |
+| ---------- | -------------------------- |
+| `name`     | Student's name             |
+| `roll_no`  | Unique student roll number |
+| `cgpa`     | Student's CGPA (0–10)      |
+| `subjects` | List of enrolled subjects  |
 
-### Sample Record
+### Sample Student Record
 
 ```json
 {
@@ -54,38 +54,37 @@ Student-Management-System/
 
 ## How to Run
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-   ```bash
-   git clone https://github.com/Rajashree0711/Student-Management-System.git
-   ```
+```bash
+git clone https://github.com/Rajashree0711/Student-Management-System.git
+```
 
-2. Navigate to the project directory:
+### 2. Navigate to the Project Directory
 
-   ```bash
-   cd Student-Management-System
-   ```
+```bash
+cd Student-Management-System
+```
 
-3. Run the program:
+### 3. Run the Application
 
-   ```bash
-   python student_management.py
-   ```
+```bash
+python student_management.py
+```
 
-## Learning Objectives
-
-This project demonstrates practical use of:
+## Concepts Practiced
 
 - Python lists and dictionaries
 - Functions and modular programming
 - Loops and conditional statements
 - CRUD operations (Create, Read, and Delete)
 - JSON file handling
-- Exception handling and input validation
+- Exception handling
+- Input validation
 - Git and GitHub version control
 
-## Project Status
+## Current Project Status
 
-**Day 5 – First Working Version Completed**
+The application supports adding, searching, removing, and viewing student records, along with saving and loading data through JSON file handling.
 
-The project currently supports adding, searching, removing, viewing, saving, and loading student records.
+Future improvements may include updating student details, calculating average CGPA, and managing subjects.
