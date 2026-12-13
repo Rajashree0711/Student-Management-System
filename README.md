@@ -1,147 +1,150 @@
-# Student Management System
+# Student Management System v2
 
-A menu-driven Student Management System developed using Python. This project allows users to manage student records through a simple command-line interface and store data persistently using JSON.
+A modular, terminal-based **Student Management System** built in Python with a Rich CLI, built-in academic analytics, smart search, Claude & Gemini AI insights, JSON persistence, and automated pytest coverage.
 
-## Features
+---
 
-- **Add Student** – Add student details, including name, roll number, CGPA, and subjects.
-- **Search Student** – Find a student using their roll number.
-- **Update Student** – Modify an existing student's name, CGPA, and subjects.
-- **Remove Student** – Delete an existing student record using their roll number.
-- **View All Students** – Display all available student records.
-- **Save Students** – Save student records to a JSON file.
-- **Load Students** – Automatically load previously saved records when the program starts.
-- **Duplicate Prevention** – Prevent adding students with an existing roll number.
-- **Input Validation** – Validate student names, roll numbers, CGPA, subjects, and user inputs.
-- **Error Handling** – Handle missing files and invalid JSON data.
+## Screenshots
 
-## Student Data Model
+### Styled Main Menu
+![Main Menu](assets/main-menu.png)
 
-Each student record is represented using a Python `Student` class with the following attributes:
+### Top Performers Leaderboard & Analytics
+![Top Performers Leaderboard](assets/leaderboard.png)
 
-| Attribute  | Description                |
-| ---------- | -------------------------- |
-| `name`     | Student's name             |
-| `roll_no`  | Unique student roll number |
-| `cgpa`     | Student's CGPA (0–10)      |
-| `subjects` | List of enrolled subjects  |
+### Smart Search — Students with Similar Subjects
+![Similar Subjects Search](assets/similar-subjects.png)
 
-### Sample Student Record
+### AI Academic Insights
+![AI Insights](assets/ai-insights.png)
 
-```python
-class Student:
-    def __init__(self, name, roll_no, cgpa, subjects):
-        self.name = name
-        self.roll_no = roll_no
-        self.cgpa = cgpa
-        self.subjects = subjects
+---
+
+## Architecture Overview
+
+The application follows a clean separation of concerns across dedicated modules:
+
+```text
+main.py (Menu Loop)
+  ├── ui.py            ──► Rich panels, color-coded tables, charts, prompts
+  ├── manager.py       ──► StudentManager CRUD, roll-number normalization, auto-save
+  │     ├── models.py  ──► Student dataclass, validation, to_dict / from_dict
+  │     └── storage.py ──► JSON load/save with malformed-record skipping
+  ├── analytics.py     ──► Summary stats, leaderboard, CGPA tiers, fuzzy & subject search
+  └── ai_assistant.py  ──► Claude & Gemini AI integration (student & cohort insights)
 ```
 
-### Sample JSON Record
-
-```json
-{
-  "name": "Arun",
-  "roll_no": "STU001",
-  "cgpa": 8.5,
-  "subjects": ["Python", "DBMS", "Computer Networks"]
-}
-```
-
-## Project Structure
+### Project Structure
 
 ```text
 Student-Management-System/
-│
-├── student_management.py
+├── main.py            # Entry point and interactive menu loop
+├── models.py          # Student dataclass, normalization, and serialization
+├── storage.py         # Fault-tolerant JSON load/save helpers
+├── manager.py         # StudentManager business logic and auto-save state
+├── ui.py              # Rich terminal interface (tables, panels, bar charts)
+├── analytics.py       # Cohort stats, rankings, fuzzy search, subject similarity
+├── ai_assistant.py    # Claude & Gemini AI integration with env-var config & error handling
+├── tests/
+│   └── test_manager.py
+├── assets/            # Terminal UI screenshots
 ├── students.json
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## Technologies Used
+---
 
-- Python
-- JSON
-- Git
-- GitHub
+## Features
 
-## How to Run
+### Core Student Management
+- **Full CRUD Operations**: Add, search, update, remove, and view student records.
+- **Roll Number Normalization**: Automatically trims and uppercases roll numbers across add, search, update, and remove.
+- **Validation & Duplicate Prevention**: Enforces non-empty names/roll numbers/subjects, CGPA within `0.0–10.0`, and unique roll numbers.
+- **Fault-Tolerant Persistence**: Saves to `students.json` and skips malformed or duplicate records with warnings on load.
+- **Auto-Save & Unsaved-Changes Warning**: Automatically saves mutations when Auto-Save is enabled, and warns before exiting if Auto-Save is toggled off with unsaved changes.
+
+### Polished Rich Terminal UI
+- **Styled Menu Panels** with live student count, Auto-Save status, and save state indicators.
+- **Color-Coded Student Table**: CGPA values and performance badges are color-coded by tier (`>= 9.0` Outstanding, `>= 8.0` Excellent, `>= 7.0` Good, `< 7.0` Needs Focus).
+- **Consistent Feedback Helpers**: Dedicated success, warning, info, and error messages.
+
+### Analytics & Smart Search
+- **Summary Statistics**: Total students, average CGPA, highest CGPA, and lowest CGPA.
+- **Top Performers Leaderboard**: Ranked student leaderboard with configurable limit.
+- **CGPA Distribution Chart**: Terminal horizontal bar chart across five performance tiers.
+- **Subject Popularity Ranking**: Case-insensitive enrollment counts and cohort percentages.
+- **Fuzzy Name Search**: Approximate name matching powered by `difflib.SequenceMatcher`.
+- **Students with Similar Subjects**: Finds peers sharing subjects with a target student, ranked by shared count and Jaccard similarity.
+
+### AI Academic Insights (Claude / Gemini)
+- **Per-Student Study Plan**: Generates a performance summary, subject-specific study tips, and a 2-week action plan.
+- **Cohort Overview**: Summarizes class trends, support priorities, and peer study group suggestions.
+- **Dual-Provider Support**: Uses `ANTHROPIC_API_KEY` (Claude) if set, or falls back to `GEMINI_API_KEY` (Google Gemini free tier).
+- **Resilient Error Handling**: Gracefully handles missing API keys, offline/connection errors, authentication errors, rate limits, and API failures.
+
+---
+
+## Setup & Installation
 
 ### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/Rajashree0711/Student-Management-System.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd Student-Management-System
 ```
 
-### 3. Run the Application
-
+### 2. Install Dependencies
 ```bash
-python student_management.py
+pip install -r requirements.txt
 ```
 
-## Application Menu
+### 3. Configure AI Insights (Optional)
+Set either `ANTHROPIC_API_KEY` (Claude) or `GEMINI_API_KEY` (Google Gemini free tier) via environment variable (never commit keys to Git):
 
-```text
-===== STUDENT MANAGEMENT SYSTEM =====
-
-1. Add Student
-2. Search Student
-3. Update Student
-4. Remove Student
-5. View All Students
-6. Save Students
-7. Exit
+**Windows (PowerShell):**
+```powershell
+$env:GEMINI_API_KEY="your-gemini-api-key"
+# or: $env:ANTHROPIC_API_KEY="your-anthropic-api-key"
 ```
 
-## Data Persistence
+**macOS / Linux:**
+```bash
+export GEMINI_API_KEY="your-gemini-api-key"
+# or: export ANTHROPIC_API_KEY="your-anthropic-api-key"
+```
 
-Student records are stored in `students.json`.
+Or create a local `.env` file (ignored by `.gitignore`):
+```env
+GEMINI_API_KEY=your-gemini-api-key
+```
 
-- Student objects are converted into dictionaries before being saved.
-- JSON serialization is used to store student records.
-- Saved dictionaries are converted back into `Student` objects when the application starts.
-- Student records remain available across application restarts.
+---
 
-## Testing
+## Usage
 
-The following test cases were successfully verified:
+Run the interactive CLI:
+```bash
+python main.py
+```
 
-| Test Case                            | Expected Result              | Status |
-| ------------------------------------ | ---------------------------- | ------ |
-| Add a new student                    | Student added successfully   | Passed |
-| Add duplicate roll number            | Duplicate rejected           | Passed |
-| Search existing and missing students | Correct search result        | Passed |
-| Update student details               | Details updated successfully | Passed |
-| Remove a student                     | Student removed successfully | Passed |
-| Save and restart application         | Records loaded correctly     | Passed |
+### Main Menu
+- `1` Add Student
+- `2` Search Student (by Roll No)
+- `3` Update Student
+- `4` Remove Student
+- `5` View All Students
+- `6` Analytics & Smart Search *(opens Analytics submenu)*
+- `7` AI Insights (Claude / Gemini) *(opens AI Insights submenu)*
+- `8` Save Students Now
+- `9` Toggle Auto-Save
+- `0` Exit *(prompts if unsaved changes exist)*
 
-## Concepts Practiced
+---
 
-- Python lists and objects
-- Functions and modular programming
-- Loops and conditional statements
-- Object-Oriented Programming (OOP)
-- Classes, objects, and constructors
-- Instance attributes
-- CRUD operations (Create, Read, Update, Delete)
-- JSON serialization and deserialization
-- Dictionary-to-object and object-to-dictionary conversion
-- File handling
-- Exception handling
-- Input validation
-- Menu-driven application development
-- Git and GitHub version control
+## Running Tests
 
-## Current Project Status
-
-The Student Management System supports complete CRUD operations using Python Object-Oriented Programming.
-
-Student records can be added, searched, updated, removed, saved to JSON, and loaded automatically when the application restarts.
-
-All five primary CRUD test cases and JSON persistence verification were completed successfully.
+Run the automated `pytest` suite:
+```bash
+pytest -v
+```
