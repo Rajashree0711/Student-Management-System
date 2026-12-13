@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System v2 — Web Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="badge">FastAPI + Analytics + AI</div>
+        <h1>Student Management System</h1>
+        <p class="subtitle">Manage student records, explore cohort analytics, and generate AI study plans.</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener noreferrer">API Docs (/docs)</a>
+        <button id="cohortAiBtn" class="btn btn-accent" type="button">AI Cohort Insights</button>
+        <button id="addStudentBtn" class="btn btn-primary" type="button">+ Add Student</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <section class="kpi-grid" aria-label="Cohort Summary Statistics">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Students</span>
+        <strong id="kpiTotal" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Average CGPA</span>
+        <strong id="kpiAvg" class="kpi-value">0.00</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Highest CGPA</span>
+        <strong id="kpiHigh" class="kpi-value">0.00</strong>
+        <span id="kpiHighName" class="kpi-sub"></span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Lowest CGPA</span>
+        <strong id="kpiLow" class="kpi-value">0.00</strong>
+        <span id="kpiLowName" class="kpi-sub"></span>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="card directory-card">
+        <div class="card-header">
+          <div>
+            <h2>Student Directory</h2>
+            <p id="directoryMeta" class="muted">Showing all records</p>
+          </div>
+          <div class="search-box">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Fuzzy search by name (e.g. Arun, Aruna)..."
+              aria-label="Fuzzy search by student name"
+            />
+            <button id="clearSearchBtn" class="btn btn-ghost btn-sm hidden" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>CGPA</th>
+                <th>Subjects</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="analytics-col">
+        <section class="card">
+          <h2>CGPA Distribution</h2>
+          <div id="distributionList" class="bar-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Top Performers</h2>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Subject Popularity</h2>
+          <div id="subjectsList" class="bar-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div id="studentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="studentModalTitle">Add Student</h3>
+        <button class="icon-close" data-close-modal="studentModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="studentForm">
+        <label class="field">
+          <span>Roll Number</span>
+          <input id="formRollNo" type="text" required placeholder="e.g. STU013" />
+        </label>
+        <label class="field">
+          <span>Full Name</span>
+          <input id="formName" type="text" required placeholder="e.g. Aarav" />
+        </label>
+        <label class="field">
+          <span>CGPA (0.0 – 10.0)</span>
+          <input id="formCgpa" type="number" step="0.01" min="0" max="10" required placeholder="e.g. 8.75" />
+        </label>
+        <label class="field">
+          <span>Subjects (comma-separated)</span>
+          <input id="formSubjects" type="text" required placeholder="Python, DBMS, Machine Learning" />
+        </label>
+        <p id="formError" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" data-close-modal="studentModal" type="button">Cancel</button>
+          <button id="formSubmitBtn" class="btn btn-primary" type="submit">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info / AI / Similar Subjects Modal -->
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="infoModalTitle">Details</h3>
+          <p id="infoModalSubtitle" class="muted"></p>
+        </div>
+        <button class="icon-close" data-close-modal="infoModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="infoModalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close-modal="infoModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -46,7 +46,11 @@ Student-Management-System/
 ├── analytics.py       # Cohort stats, rankings, fuzzy search, subject similarity
 ├── ai_assistant.py    # Claude & Gemini AI integration with env-var config & error handling
 ├── tests/
-│   └── test_manager.py
+│   ├── test_manager.py
+│   └── test_web.py
+├── web/
+│   ├── app.py         # FastAPI REST API + Swagger /docs + dashboard server
+│   └── static/        # Interactive web dashboard (HTML, CSS, JS)
 ├── assets/            # Terminal UI screenshots
 ├── students.json
 ├── requirements.txt
@@ -139,6 +143,15 @@ python main.py
 - `8` Save Students Now
 - `9` Toggle Auto-Save
 - `0` Exit *(prompts if unsaved changes exist)*
+
+### Web Dashboard & REST API (FastAPI)
+Start the web server:
+```bash
+uvicorn web.app:app --reload
+```
+Then open:
+- **Web Dashboard:** `http://127.0.0.1:8000`
+- **Interactive API Docs (Swagger UI):** `http://127.0.0.1:8000/docs`
 
 ---
 
