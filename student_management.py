@@ -14,8 +14,19 @@ def load_students():
 
     global students
 
-    with open("students.json", "r") as file:
-        data = json.load(file)
+    try:
+        with open("students.json", "r") as file:
+            data = json.load(file)
+
+    except FileNotFoundError:
+        students = []
+        print("No existing student file found. Starting fresh!")
+        return
+    
+    except json.JSONDecodeError:
+        students = []
+        print("Error: Student file contains invalid JSON!")
+        return
 
     students = []
 
@@ -33,6 +44,17 @@ def load_students():
     print("Student records loaded successfully!")
 
 def add_student(name, roll_no, cgpa, subjects):
+    name = name.strip()
+    roll_no = roll_no.strip().upper()
+    subjects = [subject.strip() for subject in subjects if subject.strip()]
+
+    if not name or not roll_no or not subjects:
+        print("Invalid student details!")
+        return
+
+    if not 0 <= cgpa <= 10:
+        print("CGPA must be between 0 and 10!")
+        return
 
     # Check for duplicate roll number
     for student in students:
@@ -77,6 +99,32 @@ def remove_student(roll_no):
 
     print("Student removed successfully!")
 
+def update_student(roll_no, name, cgpa, subjects):
+
+    roll_no = roll_no.strip().upper()
+    name = name.strip()
+    subjects = [subject.strip() for subject in subjects if subject.strip()]
+
+    if not name or not subjects:
+        print("Invalid student details!")
+        return
+
+    if not 0 <= cgpa <= 10:
+        print("CGPA must be between 0 and 10!")
+        return
+
+    student = search_student(roll_no)
+
+    if student is None:
+        print("Student not found!")
+        return
+
+    student.name = name
+    student.cgpa = cgpa
+    student.subjects = subjects
+
+    print("Student updated successfully!")
+
 def save_students():
 
     data = []
@@ -115,13 +163,13 @@ def main():
 
     while True:
 
-        print("\n===== STUDENT MANAGEMENT SYSTEM =====")
         print("1. Add Student")
         print("2. Search Student")
-        print("3. Remove Student")
-        print("4. View All Students")
-        print("5. Save Students")
-        print("6. Exit")
+        print("3. Update Student")
+        print("4. Remove Student")
+        print("5. View All Students")
+        print("6. Save Students")
+        print("7. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -180,20 +228,63 @@ def main():
 
         elif choice == "3":
 
+            roll_no = input("Enter roll number to update: ").strip().upper()
+
+            if not roll_no:
+                print("Roll number cannot be empty!")
+                continue
+
+            student = search_student(roll_no)
+
+            if student is None:
+                print("Student not found!")
+                continue
+
+            print("Current Name:", student.name)
+            name = input("Enter new name: ").strip()
+
+            if not name:
+                print("Student name cannot be empty!")
+                continue
+
+            while True:
+                try:
+                    cgpa = float(input("Enter new CGPA: "))
+
+                    if 0 <= cgpa <= 10:
+                        break
+                    else:
+                        print("CGPA must be between 0 and 10!")
+
+                except ValueError:
+                    print("Invalid input! Enter a numeric CGPA.")
+
+            subjects = input("Enter new subjects separated by commas: ").split(",")
+            subjects = [subject.strip() for subject in subjects if subject.strip()]
+
+            if not subjects:
+                print("At least one subject is required!")
+                continue
+
+            update_student(roll_no, name, cgpa, subjects)
+
+        elif choice == "4":
+
             roll_no = input("Enter roll number to remove: ").strip().upper()
+
             if not roll_no:
                 print("Roll number cannot be empty!")
                 continue
 
             remove_student(roll_no)
 
-        elif choice == "4":
+        elif choice == "5":
             view_students()
 
-        elif choice == "5":
+        elif choice == "6":
             save_students()
 
-        elif choice == "6":
+        elif choice == "7":
             print("Exiting Student Management System!")
             break
 
@@ -201,9 +292,3 @@ def main():
             print("Invalid choice! Please try again.")
 if __name__ == "__main__":
     main()
-else:
-    print("\nStudent Found!")
-    print("Name:", student.name)
-    print("Roll Number:", student.roll_no)
-    print("CGPA:", student.cgpa)
-    print("Subjects:", ", ".join(student.subjects))
