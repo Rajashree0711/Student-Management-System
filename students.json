@@ -58,5 +58,67 @@
             "Java",
             "DBMS"
         ]
+    },
+    {
+        "name": "Meera",
+        "roll_no": "STU007",
+        "cgpa": 9.6,
+        "subjects": [
+            "Python",
+            "Machine Learning",
+            "DBMS",
+            "Mathematics"
+        ]
+    },
+    {
+        "name": "Vikram",
+        "roll_no": "STU008",
+        "cgpa": 9.3,
+        "subjects": [
+            "Python",
+            "Data Structures",
+            "Operating Systems",
+            "Computer Networks"
+        ]
+    },
+    {
+        "name": "Sneha",
+        "roll_no": "STU009",
+        "cgpa": 7.2,
+        "subjects": [
+            "Java",
+            "Data Structures",
+            "DBMS"
+        ]
+    },
+    {
+        "name": "Karthik",
+        "roll_no": "STU010",
+        "cgpa": 6.5,
+        "subjects": [
+            "Python",
+            "Data Structures",
+            "Mathematics"
+        ]
+    },
+    {
+        "name": "Nisha",
+        "roll_no": "STU011",
+        "cgpa": 6.1,
+        "subjects": [
+            "Java",
+            "Computer Networks",
+            "Operating Systems"
+        ]
+    },
+    {
+        "name": "Rohan",
+        "roll_no": "STU012",
+        "cgpa": 5.6,
+        "subjects": [
+            "Mathematics",
+            "Python",
+            "Operating Systems"
+        ]
     }
 ]
