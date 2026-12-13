@@ -2,34 +2,48 @@
 import json
 
 students = []
+class Student:
 
+    def __init__(self, name, roll_no, cgpa, subjects):
+
+        self.name = name
+        self.roll_no = roll_no
+        self.cgpa = cgpa
+        self.subjects = subjects
 def load_students():
 
     global students
 
     with open("students.json", "r") as file:
-        students = json.load(file)
+        data = json.load(file)
+
+    students = []
+
+    for item in data:
+
+        student = Student(
+            item["name"],
+            item["roll_no"],
+            item["cgpa"],
+            item["subjects"]
+        )
+
+        students.append(student)
 
     print("Student records loaded successfully!")
-
 
 def add_student(name, roll_no, cgpa, subjects):
 
     # Check for duplicate roll number
     for student in students:
-        if student["roll_no"] == roll_no:
+        if student.roll_no == roll_no:
             print("Student already exists!")
             return
 
-    # Create a new student dictionary
-    student = {
-        "name": name,
-        "roll_no": roll_no,
-        "cgpa": cgpa,
-        "subjects": subjects
-    }
+    # Create a Student object
+    student = Student(name, roll_no, cgpa, subjects)
 
-    # Add student to the list
+    # Add the object to the students list
     students.append(student)
 
     print("Student added successfully!")
@@ -41,7 +55,7 @@ def search_student(roll_no):
     for student in students:
 
         # Check whether roll number matches
-        if student["roll_no"] == roll_no:
+        if student.roll_no == roll_no:
 
             return student
 
@@ -58,32 +72,40 @@ def remove_student(roll_no):
         print("Student not found!")
         return
 
-    # Remove the student from the list
+    # Remove the Student object from the list
     students.remove(student)
 
     print("Student removed successfully!")
 
 def save_students():
 
+    data = []
+
+    for student in students:
+        data.append({
+            "name": student.name,
+            "roll_no": student.roll_no,
+            "cgpa": student.cgpa,
+            "subjects": student.subjects
+        })
+
     with open("students.json", "w") as file:
-        json.dump(students, file, indent=4)
+        json.dump(data, file, indent=4)
 
     print("Student records saved successfully!")
 
 def view_students():
 
-    # Check whether the student list is empty
     if not students:
         print("No student records found!")
         return
 
-    # Display all student records
     for student in students:
         print("\n-------------------------")
-        print("Name:", student["name"])
-        print("Roll Number:", student["roll_no"])
-        print("CGPA:", student["cgpa"])
-        print("Subjects:", ", ".join(student["subjects"]))
+        print("Name:", student.name)
+        print("Roll Number:", student.roll_no)
+        print("CGPA:", student.cgpa)
+        print("Subjects:", ", ".join(student.subjects))
         print("-------------------------")
 
 def main():
@@ -151,10 +173,10 @@ def main():
 
             else:
                 print("\nStudent Found!")
-                print("Name:", student["name"])
-                print("Roll Number:", student["roll_no"])
-                print("CGPA:", student["cgpa"])
-                print("Subjects:", ", ".join(student["subjects"]))
+                print("Name:", student.name)
+                print("Roll Number:", student.roll_no)
+                print("CGPA:", student.cgpa)
+                print("Subjects:", ", ".join(student.subjects))
 
         elif choice == "3":
 
@@ -177,8 +199,11 @@ def main():
 
         else:
             print("Invalid choice! Please try again.")
-
-
 if __name__ == "__main__":
     main()
-
+else:
+    print("\nStudent Found!")
+    print("Name:", student.name)
+    print("Roll Number:", student.roll_no)
+    print("CGPA:", student.cgpa)
+    print("Subjects:", ", ".join(student.subjects))

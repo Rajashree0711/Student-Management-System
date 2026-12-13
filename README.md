@@ -88,3 +88,75 @@ python student_management.py
 The application supports adding, searching, removing, and viewing student records, along with saving and loading data through JSON file handling.
 
 Future improvements may include updating student details, calculating average CGPA, and managing subjects.
+
+---
+
+# Student Management System – Day 2
+
+## Day 2 Features
+
+- **Student Class** – Represent student records using a Python class.
+- **Object Creation** – Create Student objects using the constructor.
+- **Object-Based Operations** – Add, search, remove, and view student records using objects.
+- **JSON Conversion** – Convert Student objects into dictionaries for JSON storage.
+- **Object Loading** – Convert JSON dictionaries back into Student objects.
+- **Data Persistence** – Maintain student records across application restarts.
+- **Menu Integration** – Connect object-based operations with the existing menu.
+
+## Student Data Model – Day 2
+
+Each student record is managed using a Python `Student` class with the following attributes:
+
+| Attribute  | Description                |
+| ---------- | -------------------------- |
+| `name`     | Student's name             |
+| `roll_no`  | Unique student roll number |
+| `cgpa`     | Student's CGPA (0–10)      |
+| `subjects` | List of enrolled subjects  |
+
+### Sample Student Record – Day 2
+
+```python
+class Student:
+    def __init__(self, name, roll_no, cgpa, subjects):
+        self.name = name
+        self.roll_no = roll_no
+        self.cgpa = cgpa
+        self.subjects = subjects
+```
+
+## Project Structure
+
+```text
+Student-Management-System/
+│
+├── student_management.py
+├── students.json
+└── README.md
+```
+
+## Technologies Used – Day 2
+
+- Python
+- Object-Oriented Programming (OOP)
+- JSON
+- Git
+- GitHub
+
+## Concepts Practiced – Day 2
+
+- Classes and objects
+- Constructors (`__init__`)
+- Instance attributes
+- Object creation and attribute access
+- Dictionary-to-object conversion
+- Object-to-dictionary conversion
+- JSON serialization and deserialization
+- Object-based CRUD operations
+- Menu-driven programming
+
+## Current Project Status – Day 2
+
+The Student Management System has been refactored using Object-Oriented Programming. Student records are now managed through a custom `Student` class, with JSON-based saving and loading.
+
+Student addition, searching, removal, viewing, and data persistence have been tested successfully.
