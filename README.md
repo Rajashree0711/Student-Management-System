@@ -31,7 +31,7 @@ main.py (Menu Loop)
   │     ├── models.py  ──► Student dataclass, validation, to_dict / from_dict
   │     └── storage.py ──► JSON load/save with malformed-record skipping
   ├── analytics.py     ──► Summary stats, leaderboard, CGPA tiers, fuzzy & subject search
-  └── ai_assistant.py  ──► Claude API integration (student & cohort insights)
+  └── ai_assistant.py  ──► Claude & Gemini AI integration (student & cohort insights)
 ```
 
 ### Project Structure
@@ -47,6 +47,7 @@ Student-Management-System/
 ├── ai_assistant.py    # Claude & Gemini AI integration with env-var config & error handling
 ├── tests/
 │   └── test_manager.py
+├── assets/            # Terminal UI screenshots
 ├── students.json
 ├── requirements.txt
 ├── .gitignore
