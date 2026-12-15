@@ -6,7 +6,13 @@ A modular, terminal-based **Student Management System** built in Python with a R
 
 ## Screenshots
 
-### Styled Main Menu
+### Web Dashboard (Academic Intelligence Studio)
+![Web Dashboard](assets/web-dashboard.png)
+
+### Interactive Student Directory
+![Web Student Directory](assets/web-directory.png)
+
+### Styled Main Menu (CLI)
 ![Main Menu](assets/main-menu.png)
 
 ### Top Performers Leaderboard & Analytics
@@ -51,8 +57,10 @@ Student-Management-System/
 ├── web/
 │   ├── app.py         # FastAPI REST API + Swagger /docs + dashboard server
 │   └── static/        # Interactive web dashboard (HTML, CSS, JS)
-├── assets/            # Terminal UI screenshots
+├── assets/            # Web dashboard and CLI screenshots
 ├── students.json
+├── students.sample.json
+├── render.yaml        # Render deployment config (DEMO_MODE=true)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -71,7 +79,7 @@ Student-Management-System/
 
 ### Polished Rich Terminal UI
 - **Styled Menu Panels** with live student count, Auto-Save status, and save state indicators.
-- **Color-Coded Student Table**: CGPA values and performance badges are color-coded by tier (`>= 9.0` Outstanding, `>= 8.0` Excellent, `>= 7.0` Good, `< 7.0` Needs Focus).
+- **Color-Coded Student Table**: CGPA values and performance badges are color-coded across five tiers (`9.0–10.0` Outstanding, `8.0–8.99` Excellent, `7.0–7.99` Good, `6.0–6.99` Average, `< 6.0` Needs Focus).
 - **Consistent Feedback Helpers**: Dedicated success, warning, info, and error messages.
 
 ### Analytics & Smart Search
@@ -153,11 +161,19 @@ Then open:
 - **Web Dashboard:** `http://127.0.0.1:8000`
 - **Interactive API Docs (Swagger UI):** `http://127.0.0.1:8000/docs`
 
+### Deploying Safely (Render / Railway)
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn web.app:app --host 0.0.0.0 --port $PORT`
+- **Recommended Env Var:** `DEMO_MODE=true`
+  - Automatically seeds `students.sample.json` on startup if `students.json` is empty or missing
+  - Locks public write endpoints (`POST`/`PUT`/`DELETE`) to read-only (`403`)
+  - Enforces AI rate limiting (`5 req/min/IP`) and serves zero-cost sample AI previews unless `DEMO_LIVE_AI=true` is also set
+
 ---
 
 ## Running Tests
 
-Run the automated `pytest` suite:
+Run the full automated `pytest` suite (**24 tests** across core CLI/analytics/AI and FastAPI web endpoints):
 ```bash
 pytest -v
 ```

@@ -1,101 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Management System v2 — Web Dashboard</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>Student Management System v2 — Academic Intelligence Studio</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M18 42L32 18L46 42H18Z' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css?v=2.3" />
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <div>
-        <div class="badge">FastAPI + Analytics + AI</div>
-        <h1>Student Management System</h1>
-        <p class="subtitle">Manage student records, explore cohort analytics, and generate AI study plans.</p>
-      </div>
-      <div class="topbar-actions">
-        <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener noreferrer">API Docs (/docs)</a>
-        <button id="cohortAiBtn" class="btn btn-accent" type="button">AI Cohort Insights</button>
-        <button id="addStudentBtn" class="btn btn-primary" type="button">+ Add Student</button>
-      </div>
-    </header>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
 
+  <!-- Sticky Glass Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-cube" aria-hidden="true"></span>
+        <span class="brand-text">SMS <span class="brand-ver">v2</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#analytics" class="nav-link">Analytics</a>
+        <a href="#directory" class="nav-link">Directory</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-link">API /docs ↗</a>
+      </div>
+
+      <div class="nav-actions">
+        <span id="demoBadge" class="demo-badge hidden" title="Public demo mode is read-only">DEMO · READ-ONLY</span>
+        <button id="cmdPaletteBtn" class="cmd-trigger" type="button" title="Quick Command Palette">
+          <span>Quick Find</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button id="exportCsvBtn" class="btn btn-ghost btn-sm" type="button" title="Download CSV">
+          Export CSV
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <span id="themeIcon">☀</span>
+        </button>
+        <button id="navAddBtn" class="btn btn-primary btn-sm" type="button">+ Add Student</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="top" class="container">
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+    <!-- Editorial Studio Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span id="heroPillText">LIVE COHORT · 0 STUDENTS</span>
+        </div>
+        <h1 class="hero-title">
+          Academic Intelligence,<br />
+          <span class="gradient-text">Elevated.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Real-time student records, interactive CGPA cohort analytics, Jaccard peer matching,
+          and personalized AI study roadmaps—all from one precision studio.
+        </p>
+        <div class="hero-cta">
+          <button id="heroAddBtn" class="btn btn-primary btn-lg" type="button">+ Add New Scholar</button>
+          <button id="cohortAiBtn" class="btn btn-accent btn-lg" type="button">✨ AI Cohort Audit</button>
+          <a href="#directory" class="btn btn-ghost btn-lg">Explore Directory ↓</a>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Tilt Cohort Pulse Card -->
+      <div class="hero-stage">
+        <div id="heroTiltCard" class="pulse-card">
+          <div class="pulse-card-glow" aria-hidden="true"></div>
+          <div class="pulse-card-head">
+            <span class="mono-tag">COHORT PULSE // LIVE</span>
+            <span id="excellenceBadge" class="status-chip">0% Excellence</span>
+          </div>
+
+          <div class="pulse-gauge-row">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                <circle id="heroGaugeArc" class="gauge-fg" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="gauge-center">
+                <strong id="heroAvgValue">0.00</strong>
+                <span>AVG CGPA</span>
+              </div>
+            </div>
+
+            <div class="pulse-highlights">
+              <div class="highlight-box">
+                <span class="hl-label">Top Scholar</span>
+                <strong id="heroTopScholar">—</strong>
+                <span id="heroTopMeta" class="hl-sub">No records</span>
+              </div>
+              <div class="highlight-box">
+                <span class="hl-label">Subject Matrix</span>
+                <strong id="heroSubjectCount">0 Subjects</strong>
+                <span id="heroTopSubject" class="hl-sub">Top: —</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pulse-mini-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Bento Strip -->
     <section class="kpi-grid" aria-label="Cohort Summary Statistics">
       <article class="kpi-card">
-        <span class="kpi-label">Total Students</span>
+        <div class="kpi-top">
+          <span class="kpi-label">Total Scholars</span>
+          <span class="kpi-icon">👥</span>
+        </div>
         <strong id="kpiTotal" class="kpi-value">0</strong>
+        <span id="kpiTotalSub" class="kpi-sub">Active JSON records</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Average CGPA</span>
+        <div class="kpi-top">
+          <span class="kpi-label">Average CGPA</span>
+          <span class="kpi-icon">📊</span>
+        </div>
         <strong id="kpiAvg" class="kpi-value">0.00</strong>
+        <span class="kpi-sub">Out of 10.00 scale</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Highest CGPA</span>
+        <div class="kpi-top">
+          <span class="kpi-label">Highest CGPA</span>
+          <span class="kpi-icon">🏆</span>
+        </div>
         <strong id="kpiHigh" class="kpi-value">0.00</strong>
-        <span id="kpiHighName" class="kpi-sub"></span>
+        <span id="kpiHighName" class="kpi-sub">—</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Lowest CGPA</span>
+        <div class="kpi-top">
+          <span class="kpi-label">Needs Focus</span>
+          <span class="kpi-icon">🎯</span>
+        </div>
         <strong id="kpiLow" class="kpi-value">0.00</strong>
-        <span id="kpiLowName" class="kpi-sub"></span>
+        <span id="kpiLowName" class="kpi-sub">—</span>
       </article>
     </section>
 
-    <main class="main-grid">
-      <section class="card directory-card">
-        <div class="card-header">
-          <div>
-            <h2>Student Directory</h2>
-            <p id="directoryMeta" class="muted">Showing all records</p>
+    <!-- Analytics Studio -->
+    <section id="analytics" class="analytics-section">
+      <div class="section-head">
+        <div>
+          <h2>Analytics Studio</h2>
+          <p class="muted">Click any CGPA tier or subject bar to filter the directory below.</p>
+        </div>
+        <button id="resetFiltersBtn" class="btn btn-ghost btn-sm hidden" type="button">Reset Active Filters</button>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="card">
+          <div class="card-title-row">
+            <h3>CGPA Distribution</h3>
+            <span class="muted-tag">Interactive Filter</span>
           </div>
+          <div id="distributionList" class="bar-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-title-row">
+            <h3>Top Performers Podium</h3>
+            <span class="muted-tag">Top 5</span>
+          </div>
+          <div id="podiumGrid" class="podium-grid"></div>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-title-row">
+            <h3>Subject Popularity</h3>
+            <span class="muted-tag">Click to Filter</span>
+          </div>
+          <div id="subjectsList" class="bar-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Student Directory Workspace -->
+    <section id="directory" class="card directory-card">
+      <div class="directory-toolbar">
+        <div>
+          <h2>Student Directory</h2>
+          <div class="meta-row">
+            <p id="directoryMeta" class="muted">Showing all records</p>
+            <div id="activeFilterChips" class="active-chips"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-controls">
           <div class="search-box">
             <input
               id="searchInput"
               type="search"
-              placeholder="Fuzzy search by name (e.g. Arun, Aruna)..."
+              placeholder="Fuzzy search name or roll no..."
               aria-label="Fuzzy search by student name"
             />
             <button id="clearSearchBtn" class="btn btn-ghost btn-sm hidden" type="button">Clear</button>
           </div>
+
+          <select id="sortSelect" class="select-input" aria-label="Sort students">
+            <option value="default">Sort: Default Order</option>
+            <option value="cgpa_desc">CGPA: High → Low</option>
+            <option value="cgpa_asc">CGPA: Low → High</option>
+            <option value="name_asc">Name: A → Z</option>
+            <option value="roll_asc">Roll No: A → Z</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Directory View Mode">
+            <button id="tableViewBtn" class="toggle-btn active" type="button">Table</button>
+            <button id="gridViewBtn" class="toggle-btn" type="button">Cards</button>
+          </div>
         </div>
+      </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Roll No</th>
-                <th>Name</th>
-                <th>CGPA</th>
-                <th>Subjects</th>
-                <th class="actions-col">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="studentTableBody"></tbody>
-          </table>
+      <div id="tableViewWrap" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Roll No</th>
+              <th>CGPA</th>
+              <th>Subjects</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyStateBox" class="empty-state hidden">
+        <div class="empty-icon">🎓</div>
+        <h3>No scholars in the directory yet</h3>
+        <p class="muted">Add your first student record manually or load the 12 curated sample scholars to preview all analytics tiers.</p>
+        <div class="empty-actions">
+          <button id="emptyAddBtn" class="btn btn-primary" type="button">+ Add First Scholar</button>
+          <button id="emptySeedBtn" class="btn btn-accent" type="button">Load 12 Sample Students</button>
         </div>
-      </section>
+      </div>
 
-      <aside class="analytics-col">
-        <section class="card">
-          <h2>CGPA Distribution</h2>
-          <div id="distributionList" class="bar-list"></div>
-        </section>
-
-        <section class="card">
-          <h2>Top Performers</h2>
-          <div id="leaderboardList" class="leaderboard-list"></div>
-        </section>
-
-        <section class="card">
-          <h2>Subject Popularity</h2>
-          <div id="subjectsList" class="bar-list"></div>
-        </section>
-      </aside>
-    </main>
+      <div id="cardGridWrap" class="student-card-grid hidden"></div>
+    </section>
   </div>
+
+  <!-- Slide-Over Student Inspector Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="studentDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerName">
+    <div class="drawer-head">
+      <div class="drawer-identity">
+        <div id="drawerAvatar" class="avatar avatar-lg">AR</div>
+        <div>
+          <span id="drawerRoll" class="roll-pill">STU001</span>
+          <h3 id="drawerName">Student Name</h3>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" class="icon-close" type="button" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="drawer-content">
+      <div class="drawer-score-card">
+        <div>
+          <span class="hl-label">Current CGPA</span>
+          <div class="drawer-cgpa-row">
+            <strong id="drawerCgpa" class="drawer-cgpa-num">0.00</strong>
+            <span id="drawerTierBadge" class="cgpa-pill tier-excellent">Excellent</span>
+          </div>
+          <p id="drawerDelta" class="muted"></p>
+        </div>
+        <div class="drawer-actions-pair">
+          <button id="drawerEditBtn" class="btn btn-ghost btn-sm" type="button">Edit</button>
+          <button id="drawerDeleteBtn" class="btn btn-danger btn-sm" type="button">Delete</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Enrolled Subjects</h4>
+        <div id="drawerSubjects" class="subject-chips"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-head">
+          <h4>AI Academic Study Plan</h4>
+          <button id="drawerAiBtn" class="btn btn-accent btn-sm" type="button">✨ Generate Plan</button>
+        </div>
+        <div id="drawerAiContainer" class="ai-surface muted">
+          Click "Generate Plan" for a personalized summary, subject study tips, and a 2-week roadmap.
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Peer Study Matches (Similar Subjects)</h4>
+        <div id="drawerPeersList" class="peers-stack"></div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Add / Edit Student Modal -->
   <div id="studentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
@@ -130,23 +353,55 @@
     </div>
   </div>
 
-  <!-- Info / AI / Similar Subjects Modal -->
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Remove Student Record?</h3>
+        <button class="icon-close" data-close-modal="confirmModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="confirmMessage" class="muted"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close-modal="confirmModal" type="button">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Yes, Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Cohort / Info Modal -->
   <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
-          <h3 id="infoModalTitle">Details</h3>
+          <h3 id="infoModalTitle">AI Cohort Insights</h3>
           <p id="infoModalSubtitle" class="muted"></p>
         </div>
         <button class="icon-close" data-close-modal="infoModal" type="button" aria-label="Close">&times;</button>
       </div>
       <div id="infoModalBody" class="modal-body"></div>
       <div class="modal-actions">
-        <button class="btn btn-primary" data-close-modal="infoModal" type="button">Close</button>
+        <button class="btn btn-primary" data-close-modal="infoModal" type="button">Done</button>
       </div>
     </div>
   </div>
 
-  <script src="/static/app.js"></script>
+  <!-- Command Palette (Ctrl + K) -->
+  <div id="cmdModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="modal-card cmd-card">
+      <div class="cmd-input-wrap">
+        <span class="cmd-search-icon">⌘</span>
+        <input
+          id="cmdInput"
+          type="text"
+          placeholder="Type a student name, roll no, or action (add, ai, csv, theme)..."
+          autocomplete="off"
+        />
+        <kbd class="esc-kbd">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=2.3"></script>
 </body>
 </html>
